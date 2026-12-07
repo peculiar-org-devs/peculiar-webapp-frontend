@@ -1,38 +1,50 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, Upload, FileText, Camera, CheckCircle, AlertCircle, ChevronRight, ChevronLeft } from 'lucide-react';
-import { api } from '../../../lib/api';
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  Shield,
+  Upload,
+  FileText,
+  Camera,
+  CheckCircle,
+  AlertCircle,
+  ChevronRight,
+  ChevronLeft,
+} from 'lucide-react'
+import { api } from '../../../lib/api'
 
-type Step = 'intro' | 'identity' | 'business' | 'facematch' | 'success';
+type Step = 'intro' | 'identity' | 'business' | 'facematch' | 'success'
 
 export default function VerificationWizard() {
-  const [currentStep, setCurrentStep] = useState<Step>('intro');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [verificationStatus, setVerificationStatus] = useState<any>(null);
+  const [currentStep, setCurrentStep] = useState<Step>('intro')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [, setVerificationStatus] = useState<any>(null)
 
   useEffect(() => {
     // Check if already verified
-    api.get('/verification/me').then(res => {
-      setVerificationStatus(res);
-      if (res.status === 'VERIFIED') setCurrentStep('success');
-    }).catch(console.error);
-  }, []);
+    api
+      .get<{ status: string }>('/verification/me')
+      .then((res) => {
+        setVerificationStatus(res)
+        if (res.status === 'VERIFIED') setCurrentStep('success')
+      })
+      .catch(console.error)
+  }, [])
 
-  const handleNext = (next: Step) => setCurrentStep(next);
+  const handleNext = (next: Step) => setCurrentStep(next)
 
   const handleSubmit = async () => {
-    setIsSubmitting(true);
+    setIsSubmitting(true)
     try {
       // Mock API submit
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise((resolve) => setTimeout(resolve, 1500))
       // In real scenario: await api.post('/verification/submit', formData);
-      setCurrentStep('success');
+      setCurrentStep('success')
     } catch (err) {
-      console.error(err);
+      console.error(err)
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
@@ -42,14 +54,17 @@ export default function VerificationWizard() {
           <div className="w-16 h-16 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-4">
             <Shield className="w-8 h-8 text-primary-600" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Get Verified on Peculiar</h1>
-          <p className="text-gray-500 mt-2">Build trust with clients and unlock payouts</p>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Get Verified on Peculiar
+          </h1>
+          <p className="text-gray-500 mt-2">
+            Build trust with clients and unlock payouts
+          </p>
         </div>
 
         {/* Dynamic Content */}
         <div className="p-8">
           <AnimatePresence mode="wait">
-            
             {currentStep === 'intro' && (
               <motion.div
                 key="intro"
@@ -62,22 +77,35 @@ export default function VerificationWizard() {
                   <div className="flex gap-4 items-start p-4 bg-gray-50 rounded-xl">
                     <FileText className="w-6 h-6 text-gray-400 mt-1" />
                     <div>
-                      <h3 className="font-semibold text-gray-900">1. Identity Verification</h3>
-                      <p className="text-sm text-gray-500">Government-issued ID (NIN, Passport, or Driver's License)</p>
+                      <h3 className="font-semibold text-gray-900">
+                        1. Identity Verification
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        Government-issued ID (NIN, Passport, or Driver's
+                        License)
+                      </p>
                     </div>
                   </div>
                   <div className="flex gap-4 items-start p-4 bg-gray-50 rounded-xl">
                     <Upload className="w-6 h-6 text-gray-400 mt-1" />
                     <div>
-                      <h3 className="font-semibold text-gray-900">2. Business Documents</h3>
-                      <p className="text-sm text-gray-500">CAC Registration or Utility Bill for address proof</p>
+                      <h3 className="font-semibold text-gray-900">
+                        2. Business Documents
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        CAC Registration or Utility Bill for address proof
+                      </p>
                     </div>
                   </div>
                   <div className="flex gap-4 items-start p-4 bg-gray-50 rounded-xl">
                     <Camera className="w-6 h-6 text-gray-400 mt-1" />
                     <div>
-                      <h3 className="font-semibold text-gray-900">3. Face Match</h3>
-                      <p className="text-sm text-gray-500">A quick selfie to match your ID</p>
+                      <h3 className="font-semibold text-gray-900">
+                        3. Face Match
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        A quick selfie to match your ID
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -102,11 +130,17 @@ export default function VerificationWizard() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <h2 className="text-xl font-semibold">Upload your Identity Document</h2>
+                <h2 className="text-xl font-semibold">
+                  Upload your Identity Document
+                </h2>
                 <div className="border-2 border-dashed border-gray-200 rounded-2xl p-12 text-center hover:bg-gray-50 cursor-pointer transition-colors">
                   <Upload className="w-10 h-10 text-gray-400 mx-auto mb-4" />
-                  <p className="font-medium text-gray-700">Click to upload or drag and drop</p>
-                  <p className="text-sm text-gray-500 mt-1">NIN Slip, Passport, or Driver's License</p>
+                  <p className="font-medium text-gray-700">
+                    Click to upload or drag and drop
+                  </p>
+                  <p className="text-sm text-gray-500 mt-1">
+                    NIN Slip, Passport, or Driver's License
+                  </p>
                 </div>
                 <div className="flex justify-between pt-4">
                   <button
@@ -136,8 +170,12 @@ export default function VerificationWizard() {
                 <h2 className="text-xl font-semibold">Business Verification</h2>
                 <div className="border-2 border-dashed border-gray-200 rounded-2xl p-12 text-center hover:bg-gray-50 cursor-pointer transition-colors">
                   <Upload className="w-10 h-10 text-gray-400 mx-auto mb-4" />
-                  <p className="font-medium text-gray-700">Upload CAC Certificate (Optional) or Utility Bill</p>
-                  <p className="text-sm text-gray-500 mt-1">Must clearly show business name and address</p>
+                  <p className="font-medium text-gray-700">
+                    Upload CAC Certificate (Optional) or Utility Bill
+                  </p>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Must clearly show business name and address
+                  </p>
                 </div>
                 <div className="flex justify-between pt-4">
                   <button
@@ -202,28 +240,35 @@ export default function VerificationWizard() {
                   <CheckCircle className="w-10 h-10 text-green-500" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900">Documents Submitted!</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">
+                    Documents Submitted!
+                  </h2>
                   <p className="text-gray-500 mt-2">
-                    Our team is reviewing your verification. This usually takes 2-4 hours.
+                    Our team is reviewing your verification. This usually takes
+                    2-4 hours.
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100">
                   <div className="flex items-center justify-center gap-2 text-amber-600 bg-amber-50 px-4 py-3 rounded-lg inline-flex">
                     <AlertCircle className="w-5 h-5" />
-                    <span className="font-medium text-sm">Status: Review Pending</span>
+                    <span className="font-medium text-sm">
+                      Status: Review Pending
+                    </span>
                   </div>
                 </div>
                 <div className="pt-4">
-                  <a href="/vendor/dashboard" className="text-primary-600 font-semibold hover:underline">
+                  <a
+                    href="/vendor/dashboard"
+                    className="text-primary-600 font-semibold hover:underline"
+                  >
                     Return to Dashboard
                   </a>
                 </div>
               </motion.div>
             )}
-
           </AnimatePresence>
         </div>
       </div>
     </div>
-  );
+  )
 }
