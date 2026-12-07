@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+yimport { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, CheckCircle, MapPin, ArrowLeft, Calendar, MessageCircle } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { storage } from '../../../lib/storage';
 import BookingForm from '../../bookings/components/BookingForm';
+import VendorReviews from './components/VendorReviews';
 
 interface VendorProfile {
   id: string;
@@ -183,6 +184,9 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
               </div>
             </motion.div>
           )}
+
+          {/* Reviews Widget */}
+          <VendorReviews vendorId={vendor.id} />
         </div>
 
         {/* Right Column — Pricing Card */}

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Store, Star, Calendar, Settings } from 'lucide-react';
 import { api } from '../../../lib/api';
 import PortfolioGallery from '../components/PortfolioGallery';
+import VendorWalletView from '../components/VendorWalletView';
 
 interface VendorProfile {
   id: string;
@@ -19,6 +20,7 @@ export default function VendorDashboard() {
   const [vendor, setVendor] = useState<VendorProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [activeTab, setActiveTab] = useState<'profile' | 'wallet'>('profile');
 
   useEffect(() => {
     api
@@ -121,19 +123,50 @@ export default function VendorDashboard() {
         </div>
       </div>
 
-      {/* Bio Section */}
+      {/* Navigation Tabs */}
       <div className="max-w-3xl mx-auto px-4 mt-6">
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">About</h3>
-          <p className="text-gray-700 text-sm leading-relaxed">{vendor.bio || 'No bio provided.'}</p>
+        <div className="flex border-b border-gray-200">
+          <button
+            onClick={() => setActiveTab('profile')}
+            className={`pb-3 px-4 font-semibold text-sm border-b-2 transition-colors ${
+              activeTab === 'profile'
+                ? 'border-purple-900 text-purple-900'
+                : 'border-transparent text-gray-400 hover:text-gray-600'
+            }`}
+          >
+            Profile
+          </button>
+          <button
+            onClick={() => setActiveTab('wallet')}
+            className={`pb-3 px-4 font-semibold text-sm border-b-2 transition-colors ${
+              activeTab === 'wallet'
+                ? 'border-purple-900 text-purple-900'
+                : 'border-transparent text-gray-400 hover:text-gray-600'
+            }`}
+          >
+            Wallet & Paga Sub-Account
+          </button>
         </div>
       </div>
 
-      {/* Portfolio Section */}
+      {/* Tab Content */}
       <div className="max-w-3xl mx-auto px-4 mt-6 pb-12">
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <PortfolioGallery />
-        </div>
+        {activeTab === 'profile' ? (
+          <div className="space-y-6">
+            {/* Bio Section */}
+            <div className="bg-white rounded-xl shadow-sm p-6">
+              <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">About</h3>
+              <p className="text-gray-700 text-sm leading-relaxed">{vendor.bio || 'No bio provided.'}</p>
+            </div>
+
+            {/* Portfolio Section */}
+            <div className="bg-white rounded-xl shadow-sm p-6">
+              <PortfolioGallery />
+            </div>
+          </div>
+        ) : (
+          <VendorWalletView />
+        )}
       </div>
     </div>
   );
