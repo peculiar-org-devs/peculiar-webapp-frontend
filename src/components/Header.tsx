@@ -1,8 +1,9 @@
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
-import { Home, LogOut, Menu, X, Search, Store, Calendar, User, FileText } from 'lucide-react'
+import { Home, LogOut, Menu, X, Search, Store, Calendar, User, FileText, ShieldAlert, MessageCircle } from 'lucide-react'
 import { storage } from '../lib/storage'
 import AuthModal from './AuthModal'
+import NotificationBell from './NotificationBell'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -59,16 +60,28 @@ export default function Header() {
             <Search size={16} />
             Marketplace
           </Link>
-          {isLoggedIn ? (
-            <button
-              onClick={handleLogout}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-              aria-label="Log out"
-              title="Log out"
+          {isLoggedIn && (
+            <Link
+              to="/chat"
+              className="hidden sm:inline-flex items-center justify-center p-2 hover:bg-gray-100 rounded-full transition-colors relative"
               style={{ color: '#3A2256' }}
             >
-              <LogOut size={20} />
-            </button>
+              <MessageCircle size={20} />
+            </Link>
+          )}
+          {isLoggedIn ? (
+            <>
+              <NotificationBell />
+              <button
+                onClick={handleLogout}
+                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                aria-label="Log out"
+                title="Log out"
+                style={{ color: '#3A2256' }}
+              >
+                <LogOut size={20} />
+              </button>
+            </>
           ) : (
             <button 
               onClick={() => setIsAuthModalOpen(true)}
@@ -161,6 +174,18 @@ export default function Header() {
                 <span>My Bookings</span>
               </Link>
               <Link
+                to="/chat"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+                activeProps={{
+                  className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
+                  style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+                }}
+              >
+                <MessageCircle size={20} />
+                <span>Messages</span>
+              </Link>
+              <Link
                 to="/events"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
@@ -183,6 +208,18 @@ export default function Header() {
               >
                 <User size={20} />
                 <span>Edit Profile</span>
+              </Link>
+              <Link
+                to="/admin"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+                activeProps={{
+                  className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
+                  style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+                }}
+              >
+                <ShieldAlert size={20} />
+                <span>Admin Audit Portal</span>
               </Link>
             </>
           )}

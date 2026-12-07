@@ -13,11 +13,15 @@ import Signup from './features/auth/pages/Signup'
 import Waitlist from './features/waitlist/pages/Waitlist'
 import VendorOnboarding from './features/vendors/pages/VendorOnboarding'
 import VendorDashboard from './features/vendors/pages/VendorDashboard'
+import VerificationWizard from './features/vendors/pages/VerificationWizard'
 import Marketplace from './features/marketplace/pages/Marketplace'
 import VendorProfilePage from './features/marketplace/pages/VendorProfilePage'
 import MyBookings from './features/bookings/pages/MyBookings'
 import MyEvents from './features/events/pages/MyEvents'
 import ProfileEdit from './features/profile/pages/ProfileEdit'
+import AdminPortalView from './features/admin/pages/AdminPortalView'
+import BookingDetailPage from './features/bookings/pages/BookingDetailPage'
+import ChatView from './features/chat/pages/ChatView'
 import { storage } from './lib/storage'
 
 // Root Route
@@ -93,6 +97,18 @@ const vendorDashboardRoute = createRoute({
   component: VendorDashboard,
 })
 
+// Vendor Verification — requires authentication
+const vendorVerificationRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/vendor/verification',
+  beforeLoad: () => {
+    if (!storage.isAuthenticated()) {
+      throw redirect({ to: '/signup' })
+    }
+  },
+  component: VerificationWizard,
+})
+
 // Marketplace — public route
 const marketplaceRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -146,6 +162,45 @@ const profileEditRoute = createRoute({
   component: ProfileEdit,
 })
 
+// Booking Detail — requires authentication
+const bookingDetailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/bookings/$bookingId',
+  beforeLoad: () => {
+    if (!storage.isAuthenticated()) {
+      throw redirect({ to: '/signup' })
+    }
+  },
+  component: () => {
+    const { bookingId } = bookingDetailRoute.useParams()
+    return <BookingDetailPage bookingId={bookingId} />
+  },
+})
+
+// Admin Portal — requires authentication
+const adminRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/admin',
+  beforeLoad: () => {
+    if (!storage.isAuthenticated()) {
+      throw redirect({ to: '/signup' })
+    }
+  },
+  component: AdminPortalView,
+})
+
+// Chat Interface — requires authentication
+const chatRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/chat',
+  beforeLoad: () => {
+    if (!storage.isAuthenticated()) {
+      throw redirect({ to: '/signup' })
+    }
+  },
+  component: ChatView,
+})
+
 // ✅ Route Tree
 const routeTree = rootRoute.addChildren([
   indexRoute,
@@ -153,11 +208,15 @@ const routeTree = rootRoute.addChildren([
   waitlistRoute,
   vendorOnboardingRoute,
   vendorDashboardRoute,
+  vendorVerificationRoute,
   marketplaceRoute,
   vendorProfileRoute,
   bookingsRoute,
   myEventsRoute,
   profileEditRoute,
+  bookingDetailRoute,
+  adminRoute,
+  chatRoute,
 ])
 
 // React Query Context
