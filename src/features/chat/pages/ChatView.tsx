@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { storage } from '../../../lib/storage';
-import { Send, User, Check, CheckCheck } from 'lucide-react';
+import { Send, User, CheckCheck } from 'lucide-react'
 
 // Types
 interface Message {
@@ -34,10 +34,13 @@ export default function ChatView() {
 
   useEffect(() => {
     // Initialize WebSocket connection
-    const newSocket = io(import.meta.env.VITE_API_URL || 'http://localhost:3000/chat', {
-      auth: { token: storage.getAuthToken() },
-      transports: ['websocket'],
-    });
+    const newSocket = io(
+      import.meta.env.VITE_API_URL || 'http://localhost:3000/chat',
+      {
+        auth: { token: storage.getUser()?.token },
+        transports: ['websocket'],
+      },
+    )
 
     setSocket(newSocket);
 

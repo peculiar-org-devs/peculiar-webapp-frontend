@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Star, X, MessageSquare } from 'lucide-react';
-import { api } from '../../../lib/api';
+import { Star, X, MessageSquare } from 'lucide-react'
 
 interface ReviewModalProps {
   isOpen: boolean;
@@ -11,40 +10,46 @@ interface ReviewModalProps {
   onSuccess?: () => void;
 }
 
-export default function ReviewModal({ isOpen, onClose, bookingId, vendorName, onSuccess }: ReviewModalProps) {
-  const [rating, setRating] = useState(0);
-  const [hoveredRating, setHoveredRating] = useState(0);
-  const [comment, setComment] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState('');
+export default function ReviewModal({
+  isOpen,
+  onClose,
+  bookingId: _bookingId,
+  vendorName,
+  onSuccess,
+}: ReviewModalProps) {
+  const [rating, setRating] = useState(0)
+  const [hoveredRating, setHoveredRating] = useState(0)
+  const [comment, setComment] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     if (rating === 0) {
-      setError('Please select a star rating.');
-      return;
+      setError('Please select a star rating.')
+      return
     }
-    
-    setIsSubmitting(true);
-    setError('');
+
+    setIsSubmitting(true)
+    setError('')
 
     try {
       // API call to submit review
       // await api.post('/reviews', { bookingId, rating, comment });
-      
+
       // Mock network delay
-      await new Promise(res => setTimeout(res, 800));
-      
-      if (onSuccess) onSuccess();
-      onClose();
+      await new Promise((res) => setTimeout(res, 800))
+
+      if (onSuccess) onSuccess()
+      onClose()
     } catch (err: any) {
-      setError(err.message || 'Failed to submit review');
+      setError(err.message || 'Failed to submit review')
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -66,7 +71,9 @@ export default function ReviewModal({ isOpen, onClose, bookingId, vendorName, on
               <Star className="w-5 h-5 fill-current" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Leave a Review</h2>
+              <h2 className="text-xl font-bold text-gray-900">
+                Leave a Review
+              </h2>
               <p className="text-sm text-gray-500">For {vendorName}</p>
             </div>
           </div>
@@ -86,7 +93,9 @@ export default function ReviewModal({ isOpen, onClose, bookingId, vendorName, on
           )}
 
           <div className="flex flex-col items-center gap-2">
-            <span className="text-sm font-medium text-gray-700">How was your experience?</span>
+            <span className="text-sm font-medium text-gray-700">
+              How was your experience?
+            </span>
             <div className="flex gap-2">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -135,5 +144,5 @@ export default function ReviewModal({ isOpen, onClose, bookingId, vendorName, on
         </form>
       </motion.div>
     </div>
-  );
+  )
 }

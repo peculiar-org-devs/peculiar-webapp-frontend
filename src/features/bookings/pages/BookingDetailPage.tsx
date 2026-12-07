@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, DollarSign, CheckCircle2, Clock, AlertCircle, FileText, Upload, ArrowLeft, Star } from 'lucide-react';
+import {
+  Calendar,
+  MapPin,
+  CheckCircle2,
+  AlertCircle,
+  ArrowLeft,
+  Star,
+} from 'lucide-react'
 import { api } from '../../../lib/api';
 import ReviewModal from '../components/ReviewModal';
 

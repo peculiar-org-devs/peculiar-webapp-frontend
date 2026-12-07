@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ShieldAlert, CheckCircle2, Clock, Ban, Search, DollarSign, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react'
 import { api } from '../../../lib/api';
 
 interface LedgerEntry {

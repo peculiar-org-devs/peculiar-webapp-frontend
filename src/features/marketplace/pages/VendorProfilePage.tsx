@@ -1,10 +1,10 @@
-yimport { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, CheckCircle, MapPin, ArrowLeft, Calendar, MessageCircle } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { storage } from '../../../lib/storage';
 import BookingForm from '../../bookings/components/BookingForm';
-import VendorReviews from './components/VendorReviews';
+import VendorReviews from '../components/VendorReviews';
 
 interface VendorProfile {
   id: string;

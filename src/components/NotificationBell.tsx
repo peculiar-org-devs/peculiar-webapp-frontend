@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Bell, Check, Trash2, X } from 'lucide-react';
+import { Bell, Check, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../lib/api';
 
