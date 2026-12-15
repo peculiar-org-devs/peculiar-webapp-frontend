@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 import { Star, X, MessageSquare } from 'lucide-react'
+import { Textarea } from '@/components/ui/textarea'
+import { Button } from '@/components/ui/button'
 
 interface ReviewModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  bookingId: string;
-  vendorName: string;
-  onSuccess?: () => void;
+  isOpen: boolean
+  onClose: () => void
+  bookingId: string
+  vendorName: string
+  onSuccess?: () => void
 }
 
 export default function ReviewModal({
@@ -65,35 +67,36 @@ export default function ReviewModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl z-10 overflow-hidden"
       >
-        <div className="flex items-center justify-between p-6 border-b border-gray-100 bg-gray-50/50">
+        <div className="flex items-center justify-between p-6 border-b border-border bg-surface/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center text-primary-600">
+            <div className="w-10 h-10 bg-violet-light rounded-full flex items-center justify-center text-violet-normal">
               <Star className="w-5 h-5 fill-current" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900">
-                Leave a Review
-              </h2>
-              <p className="text-sm text-gray-500">For {vendorName}</p>
+              <h2 className="text-xl font-bold text-ink">Leave a Review</h2>
+              <p className="text-sm text-muted-foreground">For {vendorName}</p>
             </div>
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
+            aria-label="Close"
+            className="rounded-full text-muted-foreground hover:text-ink"
           >
-            <X size={20} />
-          </button>
+            <X />
+          </Button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {error && (
-            <div className="p-3 text-sm text-red-600 bg-red-50 rounded-xl border border-red-100">
+            <div className="p-3 text-sm text-destructive bg-destructive/10 rounded-xl border border-destructive/20">
               {error}
             </div>
           )}
 
           <div className="flex flex-col items-center gap-2">
-            <span className="text-sm font-medium text-gray-700">
+            <span className="text-sm font-medium text-ink/70">
               How was your experience?
             </span>
             <div className="flex gap-2">
@@ -109,8 +112,8 @@ export default function ReviewModal({
                   <Star
                     className={`w-10 h-10 ${
                       star <= (hoveredRating || rating)
-                        ? 'text-amber-400 fill-amber-400'
-                        : 'text-gray-300'
+                        ? 'text-rating fill-rating'
+                        : 'text-muted-foreground/60'
                     } transition-colors`}
                   />
                 </button>
@@ -119,27 +122,27 @@ export default function ReviewModal({
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+            <label className="text-sm font-medium text-ink/70 flex items-center gap-2">
               <MessageSquare size={16} />
               Share details of your experience
             </label>
-            <textarea
+            <Textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="What did you love? What could be improved? Your feedback helps others."
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 h-32 resize-none text-sm"
               required
             />
           </div>
 
           <div className="pt-2">
-            <button
+            <Button
               type="submit"
-              disabled={isSubmitting || rating === 0}
-              className="w-full py-3.5 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              loading={isSubmitting}
+              disabled={rating === 0}
+              className="w-full"
             >
               {isSubmitting ? 'Submitting...' : 'Submit Review'}
-            </button>
+            </Button>
           </div>
         </form>
       </motion.div>

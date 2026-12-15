@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 /** "You're on the waitlist" success popup — Figma "PopUp" (Waitlist Page). */
 export default function WaitlistModal({ onClose }: { onClose: () => void }) {
@@ -25,7 +27,10 @@ export default function WaitlistModal({ onClose }: { onClose: () => void }) {
 
   return (
     // Backdrop: dims the page; clicking outside the card closes it
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 px-4" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 px-4"
+      onClick={onClose}
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -33,16 +38,20 @@ export default function WaitlistModal({ onClose }: { onClose: () => void }) {
         className="relative w-full max-w-[332px] rounded-xl bg-white p-6 text-left animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="iconSm"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-2 right-3 text-muted-foreground hover:text-ink transition cursor-pointer"
+          className="absolute top-2 right-2 text-muted-foreground hover:text-ink"
         >
-          ✕
-        </button>
+          <X aria-hidden="true" />
+        </Button>
 
-        <h2 id="waitlist-modal-title" className="text-lg font-bold leading-tight text-ink pr-4">
+        <h2
+          id="waitlist-modal-title"
+          className="text-lg font-bold leading-tight text-ink pr-4"
+        >
           Thanks! You are number 601 on the waitlist
         </h2>
 
@@ -53,19 +62,22 @@ export default function WaitlistModal({ onClose }: { onClose: () => void }) {
         {/* 2x image (404×244) shown at 202px wide so it stays sharp on retina screens */}
         <img src="/cartoons.png" alt="" className="mx-auto mt-8 w-[202px]" />
 
-        <p className="mt-10 text-sm text-muted-foreground">Invite and Earn Rewards :</p>
+        <p className="mt-10 text-sm text-muted-foreground">
+          Invite and Earn Rewards :
+        </p>
 
-        <div className="relative mt-3 flex items-center justify-between rounded-lg bg-violet-normal px-3 py-3 text-white">
+        <div className="relative mt-3 flex items-center justify-between rounded-lg bg-violet-normal pl-3 pr-1.5 py-1.5 text-white">
           <span className="text-sm">{referralLink}</span>
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="iconSm"
             onClick={handleCopyToClipboard}
-            className="cursor-pointer transition-opacity hover:opacity-70"
             aria-label={isCopied ? 'Copied!' : 'Copy link'}
             title={isCopied ? 'Copied!' : 'Copy link'}
+            className="hover:bg-white/15 active:bg-white/25"
           >
             <img src="/copy.png" alt="" />
-          </button>
+          </Button>
 
           {isCopied && (
             <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-violet-normal animate-in fade-in zoom-in duration-200">

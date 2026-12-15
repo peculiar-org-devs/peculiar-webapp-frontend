@@ -1,23 +1,19 @@
 import { useState } from 'react'
+import { ArrowRight, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 const ChevronDownIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
     <path
       d="M7 10L12 15L17 10"
       stroke="currentColor"
       strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-)
-
-const ArrowRightIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path
-      d="M5 12H19M19 12L12 5M19 12L12 19"
-      stroke="white"
-      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
@@ -59,14 +55,18 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-4">
-          <button className="hidden md:block text-sm text-violet-normal cursor-pointer hover:opacity-80 transition">
+          <Button variant="link" className="hidden md:inline-flex">
             Login
-          </button>
+          </Button>
 
           {/* Hamburger (mobile only) */}
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-md hover:bg-muted transition"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            className="md:hidden flex-col gap-0"
           >
             <span
               className={`block w-5 h-[2px] bg-black transition-all duration-300 ${
@@ -85,15 +85,18 @@ export default function Navbar() {
                 menuOpen ? '-rotate-45 -translate-y-[6px]' : ''
               }`}
             ></span>
-          </button>
+          </Button>
 
-          <button className="hidden md:flex bg-black text-white px-4 py-3 rounded-lg text-sm hover:opacity-90 transition items-center justify-center gap-2" aria-label="Join Waitlist">
+          <Button
+            variant="dark"
+            icon={<ArrowRight />}
+            className="hidden md:inline-flex"
+          >
             Join Waitlist
-            <ArrowRightIcon />
-          </button>
+          </Button>
         </div>
       </div>
-      
+
       {/* MOBILE MENU (HALF SCREEN) */}
       <div
         className={`fixed top-0 left-0 right-0 mx-4 h-auto bg-white z-50 transform transition-transform duration-300 rounded-lg ${
@@ -111,9 +114,14 @@ export default function Navbar() {
           </div>
 
           {/* Close (X) */}
-          <button onClick={() => setMenuOpen(false)} aria-label="Close menu" className="hover:opacity-80 transition">
-            <span className="text-2xl" aria-hidden="true">✕</span>
-          </button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+          >
+            <X aria-hidden="true" />
+          </Button>
         </div>
 
         {/* Menu items */}
@@ -127,5 +135,3 @@ export default function Navbar() {
     </div>
   )
 }
-
-

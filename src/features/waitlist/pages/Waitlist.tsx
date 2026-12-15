@@ -16,6 +16,9 @@ const RIBBON_STRANDS = [
   'M -30 300 C 60 400 150 530 210 552 C 255 570 272 520 264 468 C 254 400 252 322 292 290 C 322 264 362 256 410 256 C 520 256 610 330 680 395 C 710 420 735 432 760 443 C 820 480 880 530 930 540 C 1010 555 1065 500 1080 420 C 1095 330 1060 270 1000 268 C 940 266 915 320 925 370 C 935 420 990 445 1060 430 C 1120 415 1130 330 1135 250 C 1140 160 1160 60 1190 -40',
 ]
 
+// Signups go through Tally until the backend/database is back online
+const TALLY_URL = 'https://tally.so/r/68OZkJ'
+
 export default function Waitlist() {
   const [showModal, setShowModal] = useState(false)
   return (
@@ -52,7 +55,9 @@ export default function Waitlist() {
             <img src="/lock.png" alt="" />
             <h1 className="text-white pr-2 py-1 font-bold text-xs border-r">
               100%
-              <span className="block font-normal text-violet-light">Secure</span>
+              <span className="block font-normal text-violet-light">
+                Secure
+              </span>
             </h1>
             <span className="text-violet-light">
               Turn your event dreams{' '}
@@ -61,13 +66,12 @@ export default function Waitlist() {
           </div>
 
           {/* FORM */}
-          <div 
-            className="relative z-10 flex-1 flex flex-col items-center justify-center cursor-pointer"
-            onClick={() => window.location.href = 'https://tally.so/r/68OZkJ'}
-          >
-            <WaitlistForm onSuccess={() => setShowModal(true)} />
+          <div className="relative z-10 flex-1 flex flex-col items-center justify-center">
+            <WaitlistForm
+              redirectUrl={TALLY_URL}
+              onSuccess={() => setShowModal(true)}
+            />
           </div>
-
 
           {/* Clouds — the image scales with the width (1440×305), so the hero's bottom
               padding (19vw) keeps the form above them on wide screens */}
@@ -79,7 +83,7 @@ export default function Waitlist() {
         </div>
 
         {/* FOOTER */}
-        <Footer  />
+        <Footer />
       </div>
       {/* MODAL */}
       {showModal && <WaitlistModal onClose={() => setShowModal(false)} />}

@@ -1,4 +1,3 @@
-
 @font-face {
   font-family: 'Satoshi';
   src: url('/fonts/satoshi/Satoshi-Regular.otf') format('opentype');
@@ -107,6 +106,13 @@
   --color-pastel-periwinkle: #edecff;
   --color-pastel-mint: #d7f5d9;
   --color-pastel-pink: #ffe4e1;
+  --color-pastel-rose: #e7cfc9; /* signup page background */
+
+  /* Status colors (not in the Design Guide yet — to confirm with design) */
+  --color-success: #16a34a; /* approve/confirm actions */
+  --color-success-hover: #15803d;
+  --color-warning: #d97706; /* pending states */
+  --color-rating: #fbbf24; /* review stars */
 }
 
 body {
@@ -145,7 +151,6 @@ code {
   --ring: var(--color-violet-normal);
   --radius: 0.625rem;
 }
-
 
 @theme inline {
   --color-background: var(--background);
