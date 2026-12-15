@@ -74,13 +74,13 @@ export default function WaitlistForm({
           value={formData.fullName}
           onChange={(e) => handleInputChange('fullName', e.target.value)}
           placeholder="Full Name"
-          className="w-full sm:w-1/2 px-4 py-3 rounded-lg bg-[#5a3a73] text-white placeholder-gray-300 outline-none"
+          className="w-full sm:w-1/2 px-4 py-3 rounded-lg bg-field-on-violet text-white placeholder-violet-light-active outline-none"
         />
 
         <select
           value={formData.occupation}
           onChange={(e) => handleInputChange('occupation', e.target.value)}
-          className="w-full sm:w-1/2 px-4 py-3 rounded-lg bg-[#5a3a73] text-white outline-none px-4"
+          className="w-full sm:w-1/2 px-4 py-3 rounded-lg bg-field-on-violet text-white outline-none px-4"
         >
           <option>Occupation</option>
           <option>Client</option>
@@ -92,11 +92,11 @@ export default function WaitlistForm({
         value={formData.email}
         onChange={(e) => handleInputChange('email', e.target.value)}
         placeholder="Email Id"
-        className="w-full px-4 py-3 rounded-lg bg-[#5a3a73] text-white placeholder-gray-300 outline-none"
+        className="w-full px-4 py-3 rounded-lg bg-field-on-violet text-white placeholder-violet-light-active outline-none"
       />
       
       {error && (
-        <p className="text-sm text-red-300 bg-red-900/30 p-2 rounded-lg">{error}</p>
+        <p className="text-sm text-white bg-destructive/25 p-2 rounded-lg">{error}</p>
       )}
       
       <form onSubmit={handleSubmit}>
@@ -104,7 +104,7 @@ export default function WaitlistForm({
         type="button"
         onClick={handleSubmit}
         disabled={loading}
-        className="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-gray-200 transition flex items-center justify-center gap-2 mb-10 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-violet-light-hover transition flex items-center justify-center gap-2 mb-10 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? 'Joining...' : 'Join Waitlist'}
         <svg width="15" height="15" viewBox="0 0 20 20" fill="none">

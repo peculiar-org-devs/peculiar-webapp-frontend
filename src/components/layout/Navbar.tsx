@@ -4,7 +4,7 @@ const ChevronDownIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path
       d="M7 10L12 15L17 10"
-      stroke="#424242"
+      stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -44,13 +44,13 @@ export default function Navbar() {
     <div className="w-full flex justify-center mt-4 px-4">
       <div className="w-full max-w-6xl bg-white rounded-lg px-6 py-3 flex items-center justify-between shadow-sm">
         {/* Logo */}
-        <div className="flex items-center gap-2 font-semibold text-[#3A2256]">
+        <div className="flex items-center gap-2 font-semibold text-violet-normal">
           <img src="/logo-purple.png" className="h-5" alt="Peculiar logo" />
           Peculiar
         </div>
 
         {/* Links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm text-[#191919]">
+        <nav className="hidden md:flex items-center gap-6 text-sm text-ink">
           <NavLink label="Platform" />
           <NavLink label="Solutions" />
           <NavLink label="Resources" />
@@ -59,14 +59,14 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-4">
-          <button className="hidden md:block text-sm text-[#3A2256] cursor-pointer hover:opacity-80 transition">
+          <button className="hidden md:block text-sm text-violet-normal cursor-pointer hover:opacity-80 transition">
             Login
           </button>
 
           {/* Hamburger (mobile only) */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-md hover:bg-gray-100 transition"
+            className="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-md hover:bg-muted transition"
           >
             <span
               className={`block w-5 h-[2px] bg-black transition-all duration-300 ${
@@ -105,7 +105,7 @@ export default function Navbar() {
       >
         {/* Top bar (same as navbar) */}
         <div className="flex items-center justify-between px-7 py-4 border-b">
-          <div className="flex items-center gap-2 font-semibold text-[#3A2256]">
+          <div className="flex items-center gap-2 font-semibold text-violet-normal">
             <img src="/logo-purple.png" className="h-5" alt="Peculiar logo" />
             Peculiar
           </div>
@@ -117,7 +117,7 @@ export default function Navbar() {
         </div>
 
         {/* Menu items */}
-        <div className="flex flex-col px-6 py-6 gap-6 text-lg text-[#191919]">
+        <div className="flex flex-col px-6 py-6 gap-6 text-lg text-ink">
           <MobileNavLink label="Platform" />
           <MobileNavLink label="Solutions" />
           <MobileNavLink label="Resources" />
