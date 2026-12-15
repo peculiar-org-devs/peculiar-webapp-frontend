@@ -10,6 +10,7 @@
     "deploy": "npx netlify-cli deploy --dir=dist --prod",
     "lint": "eslint",
     "format": "prettier",
+    "format:staged": "node scripts/format-staged.mjs",
     "check": "prettier --write . && eslint --fix"
   },
   "dependencies": {

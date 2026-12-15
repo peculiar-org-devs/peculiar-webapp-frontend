@@ -1,4 +1,6 @@
 import TextRibbon from '@/components/decor/TextRibbon'
+import { ButtonLink } from '@/components/ui/button'
+import { ArrowRight } from 'lucide-react'
 
 // Same destination as the waitlist form while signups go through Tally
 // (temporary until the backend/database is back online).
@@ -33,18 +35,22 @@ export default function EarlyAccessSection() {
         className="hidden sm:block"
       />
       <div className="relative z-10 max-w-md mx-auto">
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">Get Early Access</h2>
+        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          Get Early Access
+        </h2>
         {/* TODO: subtitle copy is lorem ipsum in Figma */}
         <p className="mt-4 text-sm text-white/85">
-          Be the first to plan your event with Peculiar. Join the waitlist and we'll let you know when we launch.
+          Be the first to plan your event with Peculiar. Join the waitlist and
+          we'll let you know when we launch.
         </p>
-        <a
+        <ButtonLink
           href={WAITLIST_URL}
-          className="mt-10 inline-flex items-center gap-2 bg-black text-white px-4 py-3 rounded-lg text-sm hover:opacity-90 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          variant="dark"
+          icon={<ArrowRight />}
+          className="mt-10"
         >
           Join Waitlist
-          <span aria-hidden="true">→</span>
-        </a>
+        </ButtonLink>
       </div>
       <img
         src="/clouds.png"

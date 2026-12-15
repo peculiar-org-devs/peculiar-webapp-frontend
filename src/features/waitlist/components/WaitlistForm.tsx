@@ -1,11 +1,20 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://peculiar-webapp-backend.onrender.com'
+const API_BASE =
+  import.meta.env.VITE_API_BASE_URL ||
+  'https://peculiar-webapp-backend.onrender.com'
 
 export default function WaitlistForm({
   onSuccess,
+  redirectUrl,
 }: {
   onSuccess?: () => void
+  /** If set, a valid submit sends the user to this URL instead of calling the API (temporary Tally flow). */
+  redirectUrl?: string
 }) {
   const [formData, setFormData] = useState({
     fullName: '',
@@ -22,7 +31,8 @@ export default function WaitlistForm({
     }))
   }
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
     if (
       !formData.fullName.trim() ||
       !formData.email.trim() ||
@@ -30,6 +40,11 @@ export default function WaitlistForm({
       !formData.occupation
     ) {
       setError('Please fill in all fields')
+      return
+    }
+
+    if (redirectUrl) {
+      window.location.href = redirectUrl
       return
     }
 
@@ -67,57 +82,63 @@ export default function WaitlistForm({
   }
 
   return (
-    <div className="w-full max-w-md mt-8 mb-40 space-y-4">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="w-full max-w-md mt-8 mb-40 space-y-4"
+    >
       <div className="flex flex-col sm:flex-row gap-3">
-        
-        <input
+        <Input
+          variant="onDark"
+          name="fullName"
+          autoComplete="name"
+          aria-label="Full Name"
           value={formData.fullName}
           onChange={(e) => handleInputChange('fullName', e.target.value)}
           placeholder="Full Name"
-          className="w-full sm:w-1/2 px-4 py-3 rounded-lg bg-field-on-violet text-white placeholder-violet-light-active outline-none"
+          className="sm:w-1/2"
         />
-
-        <select
+        <Select
+          variant="onDark"
+          name="occupation"
+          aria-label="Occupation"
           value={formData.occupation}
           onChange={(e) => handleInputChange('occupation', e.target.value)}
-          className="w-full sm:w-1/2 px-4 py-3 rounded-lg bg-field-on-violet text-white outline-none px-4"
-        >
-          <option>Occupation</option>
-          <option>Client</option>
-          <option>Vendor</option>
-        </select>
+          placeholder="Occupation"
+          options={['Client', 'Vendor']}
+          className="sm:w-1/2"
+        />
       </div>
 
-      <input
+      <Input
+        variant="onDark"
+        type="email"
+        name="email"
+        autoComplete="email"
+        aria-label="Email"
         value={formData.email}
         onChange={(e) => handleInputChange('email', e.target.value)}
         placeholder="Email Id"
-        className="w-full px-4 py-3 rounded-lg bg-field-on-violet text-white placeholder-violet-light-active outline-none"
       />
-      
+
       {error && (
-        <p className="text-sm text-white bg-destructive/25 p-2 rounded-lg">{error}</p>
+        <p
+          role="alert"
+          className="text-sm text-white bg-destructive p-2 rounded-lg"
+        >
+          {error}
+        </p>
       )}
-      
-      <form onSubmit={handleSubmit}>
-      <button
-        type="button"
-        onClick={handleSubmit}
-        disabled={loading}
-        className="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-violet-light-hover transition flex items-center justify-center gap-2 mb-10 disabled:opacity-50 disabled:cursor-not-allowed"
+
+      <Button
+        type="submit"
+        variant="light"
+        loading={loading}
+        icon={<ArrowRight />}
+        className="w-full mb-10"
       >
         {loading ? 'Joining...' : 'Join Waitlist'}
-        <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
-          <path
-            d="M4.16669 10H15.8334M15.8334 10L10 4.16669M15.8334 10L10 15.8334"
-            stroke="black"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-      </form>
-    </div>
+      </Button>
+    </form>
   )
 }

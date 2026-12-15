@@ -1,18 +1,32 @@
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
-import { Home, LogOut, Menu, X, Search, Store, Calendar, User, FileText, ShieldAlert, MessageCircle } from 'lucide-react'
+import {
+  Home,
+  LogOut,
+  Menu,
+  X,
+  Search,
+  Store,
+  Calendar,
+  User,
+  FileText,
+  ShieldAlert,
+  MessageCircle,
+} from 'lucide-react'
 import { storage } from '../lib/storage'
 import AuthModal from './AuthModal'
 import NotificationBell from './NotificationBell'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
   const navigate = useNavigate()
-  
+
   // Basic check for logged in user to show appropriate buttons
   const [isLoggedIn, setIsLoggedIn] = useState(false)
-  
+
   useEffect(() => {
     // Check if user exists in storage
     const user = storage.getUser()
@@ -29,33 +43,38 @@ export default function Header() {
 
   return (
     <>
-      <header className="p-4 flex flex-row items-center justify-between border-b shadow-sm sticky top-0 z-40 bg-white" style={{ borderColor: '#F7E6CA' }}>
+      <header className="p-4 flex flex-row items-center justify-between border-b shadow-sm sticky top-0 z-40 bg-white border-yellow-normal">
         <div className="flex items-center">
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setIsOpen(true)}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-            style={{ color: '#3A2256' }}
+            className="text-violet-normal"
             aria-label="Open menu"
           >
             <Menu size={24} />
-          </button>
-          <h1 className="ml-4 text-xl font-bold tracking-tight" style={{ color: '#3A2256' }}>
+          </Button>
+          <h1 className="ml-4 text-xl font-bold tracking-tight text-violet-normal">
             <Link to="/" className="flex items-center gap-2">
               <img
                 src="/logo-purple.png"
                 alt="Peculiar Logo"
                 className="h-8 object-contain"
               />
-              <span className="hidden sm:inline-block font-satoshi">Peculiar</span>
+              <span className="hidden sm:inline-block font-satoshi">
+                Peculiar
+              </span>
             </Link>
           </h1>
         </div>
-        
+
         <div className="flex items-center gap-3">
           <Link
             to="/marketplace"
-            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium hover:opacity-80 transition-opacity"
-            style={{ color: '#3A2256' }}
+            className={cn(
+              buttonVariants({ variant: 'link' }),
+              'hidden sm:inline-flex gap-1.5',
+            )}
           >
             <Search size={16} />
             Marketplace
@@ -63,8 +82,11 @@ export default function Header() {
           {isLoggedIn && (
             <Link
               to="/chat"
-              className="hidden sm:inline-flex items-center justify-center p-2 hover:bg-gray-100 rounded-full transition-colors relative"
-              style={{ color: '#3A2256' }}
+              aria-label="Messages"
+              className={cn(
+                buttonVariants({ variant: 'ghost', size: 'icon' }),
+                'relative hidden sm:inline-flex rounded-full text-violet-normal',
+              )}
             >
               <MessageCircle size={20} />
             </Link>
@@ -72,34 +94,32 @@ export default function Header() {
           {isLoggedIn ? (
             <>
               <NotificationBell />
-              <button
+              <Button
+                variant="ghost"
+                size="icon"
                 onClick={handleLogout}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                className="text-violet-normal"
                 aria-label="Log out"
                 title="Log out"
-                style={{ color: '#3A2256' }}
               >
                 <LogOut size={20} />
-              </button>
+              </Button>
             </>
           ) : (
-            <button 
+            <Button
+              variant="secondary"
               onClick={() => setIsAuthModalOpen(true)}
-              className="px-6 py-2 rounded-full font-semibold transition-all shadow-md hover:shadow-lg active:scale-95 font-satoshi"
-              style={{
-                 backgroundColor: '#F7E6CA',
-                 color: '#3A2256'
-              }}
+              className="rounded-full px-6 shadow-md hover:shadow-lg"
             >
               Sign In
-            </button>
+            </Button>
           )}
         </div>
       </header>
 
-      <AuthModal 
-        isOpen={isAuthModalOpen} 
-        onClose={() => setIsAuthModalOpen(false)} 
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
       />
 
       {/* Navigation Sidebar */}
@@ -108,28 +128,32 @@ export default function Header() {
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-between p-4 border-b" style={{ borderColor: '#F7E6CA' }}>
+        <div className="flex items-center justify-between p-4 border-b border-yellow-normal">
           <div className="flex items-center gap-2">
             <img src="/logo-purple.png" alt="Peculiar Logo" className="h-8" />
-            <span className="font-bold text-lg" style={{ color: '#3A2256' }}>Navigation</span>
+            <span className="font-bold text-lg text-violet-normal">
+              Navigation
+            </span>
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setIsOpen(false)}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors text-gray-500"
+            className="text-muted-foreground"
             aria-label="Close menu"
           >
             <X size={24} />
-          </button>
+          </Button>
         </div>
 
         <nav className="flex-1 p-4 overflow-y-auto">
           <Link
             to="/"
             onClick={() => setIsOpen(false)}
-            className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+            className="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors mb-2 text-ink/70"
             activeProps={{
-              className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
-              style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+              className:
+                'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium bg-yellow-normal text-violet-normal',
             }}
           >
             <Home size={20} />
@@ -138,10 +162,10 @@ export default function Header() {
           <Link
             to="/marketplace"
             onClick={() => setIsOpen(false)}
-            className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+            className="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors mb-2 text-ink/70"
             activeProps={{
-              className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
-              style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+              className:
+                'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium bg-yellow-normal text-violet-normal',
             }}
           >
             <Search size={20} />
@@ -152,10 +176,10 @@ export default function Header() {
               <Link
                 to="/vendor/dashboard"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors mb-2 text-ink/70"
                 activeProps={{
-                  className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
-                  style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+                  className:
+                    'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium bg-yellow-normal text-violet-normal',
                 }}
               >
                 <Store size={20} />
@@ -164,10 +188,10 @@ export default function Header() {
               <Link
                 to="/bookings"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors mb-2 text-ink/70"
                 activeProps={{
-                  className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
-                  style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+                  className:
+                    'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium bg-yellow-normal text-violet-normal',
                 }}
               >
                 <Calendar size={20} />
@@ -176,10 +200,10 @@ export default function Header() {
               <Link
                 to="/chat"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors mb-2 text-ink/70"
                 activeProps={{
-                  className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
-                  style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+                  className:
+                    'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium bg-yellow-normal text-violet-normal',
                 }}
               >
                 <MessageCircle size={20} />
@@ -188,10 +212,10 @@ export default function Header() {
               <Link
                 to="/events"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors mb-2 text-ink/70"
                 activeProps={{
-                  className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
-                  style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+                  className:
+                    'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium bg-yellow-normal text-violet-normal',
                 }}
               >
                 <FileText size={20} />
@@ -200,10 +224,10 @@ export default function Header() {
               <Link
                 to="/profile/edit"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors mb-2 text-ink/70"
                 activeProps={{
-                  className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
-                  style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+                  className:
+                    'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium bg-yellow-normal text-violet-normal',
                 }}
               >
                 <User size={20} />
@@ -212,10 +236,10 @@ export default function Header() {
               <Link
                 to="/admin"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 transition-colors mb-2 text-gray-700"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors mb-2 text-ink/70"
                 activeProps={{
-                  className: 'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium',
-                  style: { backgroundColor: '#F7E6CA', color: '#3A2256' }
+                  className:
+                    'flex items-center gap-3 p-3 rounded-xl shadow-sm transition-colors mb-2 font-medium bg-yellow-normal text-violet-normal',
                 }}
               >
                 <ShieldAlert size={20} />

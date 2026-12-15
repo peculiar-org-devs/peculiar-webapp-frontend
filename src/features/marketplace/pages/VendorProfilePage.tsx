@@ -1,70 +1,79 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Star, CheckCircle, MapPin, ArrowLeft, Calendar, MessageCircle } from 'lucide-react';
-import { api } from '../../../lib/api';
-import { storage } from '../../../lib/storage';
-import BookingForm from '../../bookings/components/BookingForm';
-import VendorReviews from '../components/VendorReviews';
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  Star,
+  CheckCircle,
+  MapPin,
+  ArrowLeft,
+  Calendar,
+  MessageCircle,
+} from 'lucide-react'
+import { api } from '../../../lib/api'
+import { storage } from '../../../lib/storage'
+import BookingForm from '../../bookings/components/BookingForm'
+import VendorReviews from '../components/VendorReviews'
+import { Button } from '@/components/ui/button'
 
 interface VendorProfile {
-  id: string;
-  businessName: string;
-  bio: string;
-  basePrice: number;
-  rating: number;
-  isVerified: boolean;
-  portfolioUrls: string[];
-  category: { id: string; name: string };
-  createdAt: string;
+  id: string
+  businessName: string
+  bio: string
+  basePrice: number
+  rating: number
+  isVerified: boolean
+  portfolioUrls: string[]
+  category: { id: string; name: string }
+  createdAt: string
 }
 
 export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
-  const [vendor, setVendor] = useState<VendorProfile | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [showBooking, setShowBooking] = useState(false);
+  const [vendor, setVendor] = useState<VendorProfile | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [selectedImage, setSelectedImage] = useState<string | null>(null)
+  const [showBooking, setShowBooking] = useState(false)
 
   useEffect(() => {
     api
       .get<VendorProfile>(`/vendors/${vendorId}`)
       .then(setVendor)
       .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, [vendorId]);
+      .finally(() => setLoading(false))
+  }, [vendorId])
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center bg-surface">
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
-          className="w-8 h-8 border-3 rounded-full border-t-transparent"
-          style={{ borderColor: '#3A2256', borderTopColor: 'transparent' }}
+          className="w-8 h-8 border-3 rounded-full border-t-transparent border-violet-normal border-t-transparent"
         />
       </div>
-    );
+    )
   }
 
   if (error || !vendor) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 font-satoshi p-6 text-center">
-        <h2 className="text-xl font-bold text-gray-700 mb-2">Vendor Not Found</h2>
-        <p className="text-gray-400 mb-6">This vendor profile doesn't exist or has been removed.</p>
-        <a href="/marketplace" className="underline" style={{ color: '#3A2256' }}>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-surface font-satoshi p-6 text-center">
+        <h2 className="text-xl font-bold text-ink/70 mb-2">Vendor Not Found</h2>
+        <p className="text-muted-foreground mb-6">
+          This vendor profile doesn't exist or has been removed.
+        </p>
+        <a href="/marketplace" className="underline text-violet-normal">
           Back to Marketplace
         </a>
       </div>
-    );
+    )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 font-satoshi">
+    <div className="min-h-screen bg-surface font-satoshi">
       {/* Back Button */}
       <div className="max-w-4xl mx-auto px-4 pt-4">
         <a
           href="/marketplace"
-          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-800 transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-ink transition-colors"
         >
           <ArrowLeft size={16} />
           Back to Marketplace
@@ -79,7 +88,7 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
           className="bg-white rounded-2xl shadow-sm overflow-hidden"
         >
           {/* Cover */}
-          <div className="h-48 relative" style={{ backgroundColor: '#F7E6CA' }}>
+          <div className="h-48 relative bg-yellow-normal">
             {vendor.portfolioUrls?.[0] && (
               <img
                 src={vendor.portfolioUrls[0]}
@@ -92,28 +101,27 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
 
           {/* Info */}
           <div className="p-6 -mt-8 relative">
-            <div
-              className="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg mb-4 border-4 border-white"
-              style={{ backgroundColor: '#3A2256' }}
-            >
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg mb-4 border-4 border-white bg-violet-normal">
               {vendor.businessName.charAt(0)}
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold flex items-center gap-2" style={{ color: '#3A2256' }}>
+                <h1 className="text-2xl font-bold flex items-center gap-2 text-violet-normal">
                   {vendor.businessName}
-                  {vendor.isVerified && <CheckCircle size={20} className="text-green-500" />}
+                  {vendor.isVerified && (
+                    <CheckCircle size={20} className="text-success" />
+                  )}
                 </h1>
-                <div className="flex items-center gap-3 mt-1 text-sm text-gray-500">
-                  <span className="px-2 py-0.5 rounded-full text-xs font-medium" style={{ backgroundColor: '#F7E6CA', color: '#3A2256' }}>
+                <div className="flex items-center gap-3 mt-1 text-sm text-muted-foreground">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-normal text-violet-normal">
                     {vendor.category?.name}
                   </span>
                   <span className="flex items-center gap-1">
                     <MapPin size={14} />
                     Lagos, Nigeria
                   </span>
-                  <span className="flex items-center gap-1 text-amber-500">
+                  <span className="flex items-center gap-1 text-warning">
                     <Star size={14} fill="currentColor" />
                     {vendor.rating > 0 ? vendor.rating : 'New'}
                   </span>
@@ -121,23 +129,28 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
               </div>
 
               <div className="flex gap-2">
-                <button
+                <Button
+                  icon={<Calendar />}
+                  iconPosition="left"
                   onClick={() => {
-                    if (!storage.isAuthenticated()) { window.location.href = '/signup'; return; }
-                    setShowBooking(true);
+                    if (!storage.isAuthenticated()) {
+                      window.location.href = '/signup'
+                      return
+                    }
+                    setShowBooking(true)
                   }}
-                  className="px-6 py-2.5 rounded-full font-semibold text-white shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center gap-2"
-                  style={{ backgroundColor: '#3A2256' }}
+                  className="rounded-full px-6 shadow-md hover:shadow-lg"
                 >
-                  <Calendar size={16} />
                   Book Now
-                </button>
-                <button
-                  className="px-4 py-2.5 rounded-full font-semibold border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all active:scale-95 flex items-center gap-2"
+                </Button>
+                <Button
+                  variant="neutral"
+                  icon={<MessageCircle />}
+                  iconPosition="left"
+                  className="rounded-full"
                 >
-                  <MessageCircle size={16} />
                   Chat
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -155,8 +168,10 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
             transition={{ delay: 0.1 }}
             className="bg-white rounded-2xl shadow-sm p-6"
           >
-            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">About</h3>
-            <p className="text-gray-700 text-sm leading-relaxed">
+            <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-3">
+              About
+            </h3>
+            <p className="text-ink/70 text-sm leading-relaxed">
               {vendor.bio || 'This vendor has not added a description yet.'}
             </p>
           </motion.div>
@@ -169,16 +184,22 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
               transition={{ delay: 0.2 }}
               className="bg-white rounded-2xl shadow-sm p-6"
             >
-              <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Portfolio</h3>
+              <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">
+                Portfolio
+              </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {vendor.portfolioUrls.map((url, i) => (
                   <motion.div
                     key={i}
                     whileHover={{ scale: 1.03 }}
-                    className="aspect-square rounded-xl overflow-hidden cursor-pointer bg-gray-100"
+                    className="aspect-square rounded-xl overflow-hidden cursor-pointer bg-muted"
                     onClick={() => setSelectedImage(url)}
                   >
-                    <img src={url} alt={`Portfolio ${i + 1}`} className="w-full h-full object-cover" />
+                    <img
+                      src={url}
+                      alt={`Portfolio ${i + 1}`}
+                      className="w-full h-full object-cover"
+                    />
                   </motion.div>
                 ))}
               </div>
@@ -197,37 +218,48 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
             transition={{ delay: 0.15 }}
             className="bg-white rounded-2xl shadow-sm p-6 sticky top-24"
           >
-            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Pricing</h3>
-            <p className="text-3xl font-bold mb-1" style={{ color: '#3A2256' }}>
+            <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-3">
+              Pricing
+            </h3>
+            <p className="text-3xl font-bold mb-1 text-violet-normal">
               ₦{vendor.basePrice?.toLocaleString() || '—'}
             </p>
-            <p className="text-xs text-gray-400 mb-6">Starting price per event</p>
+            <p className="text-xs text-muted-foreground mb-6">
+              Starting price per event
+            </p>
 
-            <button
+            <Button
               onClick={() => {
-                if (!storage.isAuthenticated()) { window.location.href = '/signup'; return; }
-                setShowBooking(true);
+                if (!storage.isAuthenticated()) {
+                  window.location.href = '/signup'
+                  return
+                }
+                setShowBooking(true)
               }}
-              className="w-full py-3 rounded-xl font-semibold text-white shadow-md hover:shadow-lg transition-all active:scale-95"
-              style={{ backgroundColor: '#3A2256' }}
+              className="w-full shadow-md hover:shadow-lg"
             >
               Request Booking
-            </button>
+            </Button>
 
-            <div className="mt-6 space-y-3 text-sm text-gray-500">
+            <div className="mt-6 space-y-3 text-sm text-muted-foreground">
               <div className="flex justify-between">
                 <span>Member since</span>
-                <span className="font-medium text-gray-700">
-                  {new Date(vendor.createdAt).toLocaleDateString('en-NG', { month: 'short', year: 'numeric' })}
+                <span className="font-medium text-ink/70">
+                  {new Date(vendor.createdAt).toLocaleDateString('en-NG', {
+                    month: 'short',
+                    year: 'numeric',
+                  })}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span>Response time</span>
-                <span className="font-medium text-gray-700">Under 2 hours</span>
+                <span className="font-medium text-ink/70">Under 2 hours</span>
               </div>
               <div className="flex justify-between">
                 <span>Verification</span>
-                <span className={`font-medium ${vendor.isVerified ? 'text-green-600' : 'text-amber-500'}`}>
+                <span
+                  className={`font-medium ${vendor.isVerified ? 'text-success' : 'text-warning'}`}
+                >
                   {vendor.isVerified ? 'Verified' : 'Pending'}
                 </span>
               </div>
@@ -276,7 +308,9 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
                 vendorId={vendor.id}
                 vendorName={vendor.businessName}
                 vendorBasePrice={vendor.basePrice}
-                onSuccess={(_bookingId) => { window.location.href = '/bookings'; }}
+                onSuccess={(_bookingId) => {
+                  window.location.href = '/bookings'
+                }}
                 onCancel={() => setShowBooking(false)}
               />
             </motion.div>
@@ -284,5 +318,5 @@ export default function VendorProfilePage({ vendorId }: { vendorId: string }) {
         )}
       </AnimatePresence>
     </div>
-  );
+  )
 }
