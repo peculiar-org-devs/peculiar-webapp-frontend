@@ -95,6 +95,18 @@
   /* Design Guide semantic colors (not applied to <body> yet) */
   --color-surface: #fafafa;
   --color-ink: #191919;
+
+  /* Extra colors used in Figma frames (not in the Design Guide yet) */
+  --color-surface-muted: #f6f6f6; /* "How It Works" page background */
+  --color-field-on-violet: #5a3a73; /* form fields on violet backgrounds (waitlist form) */
+
+  /* Pastel tints for illustration cards and decorations ("How It Works", waitlist ribbon) */
+  --color-pastel-lavender: #e5d7f5;
+  --color-pastel-sky: #add8e7;
+  --color-pastel-cream: #ffffe1;
+  --color-pastel-periwinkle: #edecff;
+  --color-pastel-mint: #d7f5d9;
+  --color-pastel-pink: #ffe4e1;
 }
 
 body {

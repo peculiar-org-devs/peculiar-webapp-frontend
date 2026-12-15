@@ -11,6 +11,7 @@ import * as TanStackQueryProvider from './integrations/tanstack-query/root-provi
 import SplashCarousel from './components/SplashCarousel'
 import Signup from './features/auth/pages/Signup'
 import Waitlist from './features/waitlist/pages/Waitlist'
+import HowItWorks from './features/waitlist/pages/HowItWorks'
 import VendorOnboarding from './features/vendors/pages/VendorOnboarding'
 import VendorDashboard from './features/vendors/pages/VendorDashboard'
 import VerificationWizard from './features/vendors/pages/VerificationWizard'
@@ -32,7 +33,7 @@ const rootRoute = createRootRoute({
     })
 
     const hideHeader =
-      pathname.startsWith('/signup') || pathname.startsWith('/signin') || pathname.startsWith('/vendor/onboarding') || pathname.startsWith('/waitlist')
+      pathname.startsWith('/signup') || pathname.startsWith('/signin') || pathname.startsWith('/vendor/onboarding') || pathname.startsWith('/waitlist') || pathname.startsWith('/how-it-works')
 
     return (
       <>
@@ -71,6 +72,13 @@ const waitlistRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/waitlist',
   component: Waitlist,
+})
+
+// How It Works — public route
+const howItWorksRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/how-it-works',
+  component: HowItWorks,
 })
 
 // Vendor Onboarding — requires authentication
@@ -206,6 +214,7 @@ const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
   waitlistRoute,
+  howItWorksRoute,
   vendorOnboardingRoute,
   vendorDashboardRoute,
   vendorVerificationRoute,

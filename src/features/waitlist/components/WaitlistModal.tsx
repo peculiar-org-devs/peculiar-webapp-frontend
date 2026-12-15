@@ -1,72 +1,78 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react'
 
+/** "You're on the waitlist" success popup — Figma "PopUp" (Waitlist Page). */
 export default function WaitlistModal({ onClose }: { onClose: () => void }) {
-  const [isCopied, setIsCopied] = useState(false);
-  const referralLink = 'https://getswypd.com';
+  const [isCopied, setIsCopied] = useState(false)
+  // TODO: real referral link and waitlist position should come from the API response
+  const referralLink = 'https://getswypd.com'
+
+  // Close with Escape
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onClose])
 
   const handleCopyToClipboard = async () => {
     try {
-      await navigator.clipboard.writeText(referralLink);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000); // Reset after 2 seconds
+      await navigator.clipboard.writeText(referralLink)
+      setIsCopied(true)
+      setTimeout(() => setIsCopied(false), 2000)
     } catch (error) {
-      console.error('Failed to copy to clipboard:', error);
+      console.error('Failed to copy to clipboard:', error)
     }
-  };
+  }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-
-      {/* Modal Card */}
-      <div className="bg-white rounded-2xl p-6 w-[90%] max-w-md text-center relative">
-
-        {/* Close button */}
+    // Backdrop: dims the page; clicking outside the card closes it
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 px-4" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="waitlist-modal-title"
+        className="relative w-full max-w-[332px] rounded-xl bg-white p-6 text-left animate-in fade-in zoom-in-95 duration-200"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-3 right-3 text-gray-500"
+          aria-label="Close"
+          className="absolute top-2 right-3 text-muted-foreground hover:text-ink transition cursor-pointer"
         >
           ✕
         </button>
 
-        {/* Title */}
-        <h2 className="text-2xl font-bold">
-          Thanks! You are number 601 on <span className="block">the waitlist</span>
+        <h2 id="waitlist-modal-title" className="text-lg font-bold leading-tight text-ink pr-4">
+          Thanks! You are number 601 on the waitlist
         </h2>
 
-        {/* Subtitle */}
-        <p className="text-xl text-gray-500 mt-3">
-          Your place is saved. We’ll reach out when<span className="block">access begins.</span>
+        <p className="mt-4 text-sm leading-snug text-ink/80">
+          Your place is saved. We’ll reach out when access begins.
         </p>
 
-        {/* Avatars */}
-        <div className="flex justify-center mt-6 -space-x-4">
-          <img src="/cartoons.png" className="rounded-full border-2 border-white" />
-        </div>
+        {/* 2x image (404×244) shown at 202px wide so it stays sharp on retina screens */}
+        <img src="/cartoons.png" alt="" className="mx-auto mt-8 w-[202px]" />
 
-        {/* Invite */}
-        <p className="mt-6 text-xl text-left text-gray-500 text-sm">
-          Invite and Earn Rewards :
-        </p>
+        <p className="mt-10 text-sm text-muted-foreground">Invite and Earn Rewards :</p>
 
-        {/* Link box */}
-        <div className="mt-3 flex items-center justify-between bg-[#3c2356] text-white px-4 py-3 rounded-lg relative mb-5">
+        <div className="relative mt-3 flex items-center justify-between rounded-lg bg-violet-normal px-3 py-3 text-white">
           <span className="text-sm">{referralLink}</span>
-          <button 
+          <button
+            type="button"
             onClick={handleCopyToClipboard}
             className="cursor-pointer transition-opacity hover:opacity-70"
+            aria-label={isCopied ? 'Copied!' : 'Copy link'}
             title={isCopied ? 'Copied!' : 'Copy link'}
           >
-            <img src="/copy.png" alt="Copy link" />
+            <img src="/copy.png" alt="" />
           </button>
 
-          {/* Copied notification */}
           {isCopied && (
-            <div className="absolute inset-0 bg-[#3c2356] rounded-lg flex items-center justify-center animate-in fade-in zoom-in duration-200">
-              <span className="text-white font-medium">Copied!</span>
+            <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-violet-normal animate-in fade-in zoom-in duration-200">
+              <span className="font-medium text-white">Copied!</span>
             </div>
           )}
         </div>
-
       </div>
     </div>
   )
