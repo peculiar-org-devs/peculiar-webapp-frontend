@@ -10,6 +10,7 @@ import Header from './components/Header'
 import * as TanStackQueryProvider from './integrations/tanstack-query/root-provider'
 import SplashCarousel from './components/SplashCarousel'
 import Signup from './features/auth/pages/Signup'
+import ChooseRole from './features/onboarding/pages/ChooseRole'
 import Waitlist from './features/waitlist/pages/Waitlist'
 import HowItWorks from './features/waitlist/pages/HowItWorks'
 import VendorOnboarding from './features/vendors/pages/VendorOnboarding'
@@ -33,7 +34,7 @@ const rootRoute = createRootRoute({
     })
 
     const hideHeader =
-      pathname.startsWith('/signup') || pathname.startsWith('/signin') || pathname.startsWith('/vendor/onboarding') || pathname.startsWith('/waitlist') || pathname.startsWith('/how-it-works')
+      pathname.startsWith('/signup') || pathname.startsWith('/signin') || pathname.startsWith('/vendor/onboarding') || pathname.startsWith('/waitlist') || pathname.startsWith('/how-it-works') || pathname.startsWith('/choose-role')
 
     return (
       <>
@@ -67,6 +68,18 @@ const loginRoute = createRoute({
   },
   component: Signup,
 })
+// Choose Role — shown after signup, requires authentication
+const chooseRoleRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/choose-role',
+  beforeLoad: () => {
+    if (!storage.isAuthenticated()) {
+      throw redirect({ to: '/signup' })
+    }
+  },
+  component: ChooseRole,
+})
+
 // Waitlist Route — public route
 const waitlistRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -213,6 +226,7 @@ const chatRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
+  chooseRoleRoute,
   waitlistRoute,
   howItWorksRoute,
   vendorOnboardingRoute,
