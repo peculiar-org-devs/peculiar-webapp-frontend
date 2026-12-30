@@ -11,6 +11,8 @@ export default function Signup() {
   const navigate = useNavigate()
   const [isLogin, setIsLogin] = useState(false)
   const [showVerification, setShowVerification] = useState(false)
+  // Set after verifying the email, so the first sign-in goes to the role picker
+  const [isNewAccount, setIsNewAccount] = useState(false)
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
@@ -37,6 +39,7 @@ export default function Signup() {
         if (!res.ok) throw new Error(data.message || 'Verification failed')
 
         setShowVerification(false)
+        setIsNewAccount(true)
         setIsLogin(true)
         setErrorMsg('Email verified! Please sign in.')
         return
@@ -70,7 +73,7 @@ export default function Signup() {
           token: data.accessToken,
           refreshToken: data.refreshToken,
         })
-        navigate({ to: '/' })
+        navigate({ to: isNewAccount ? '/choose-role' : '/' })
       } else {
         setShowVerification(true)
         setErrorMsg(
