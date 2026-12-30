@@ -34,7 +34,12 @@ const rootRoute = createRootRoute({
     })
 
     const hideHeader =
-      pathname.startsWith('/signup') || pathname.startsWith('/signin') || pathname.startsWith('/vendor/onboarding') || pathname.startsWith('/waitlist') || pathname.startsWith('/how-it-works') || pathname.startsWith('/choose-role')
+      pathname.startsWith('/signup') ||
+      pathname.startsWith('/signin') ||
+      pathname.startsWith('/vendor/onboarding') ||
+      pathname.startsWith('/waitlist') ||
+      pathname.startsWith('/how-it-works') ||
+      pathname.startsWith('/choose-role')
 
     return (
       <>
