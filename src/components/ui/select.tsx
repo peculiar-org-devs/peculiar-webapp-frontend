@@ -37,7 +37,8 @@ export function Select({
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 [&_svg]:size-4',
+            'pointer-events-none absolute top-1/2 -translate-y-1/2',
+            size === 'lg' ? 'left-4 [&_svg]:size-5' : 'left-3.5 [&_svg]:size-4',
             variant === 'onDark'
               ? 'text-violet-light-active'
               : 'text-muted-foreground',
@@ -52,7 +53,11 @@ export function Select({
         className={cn(
           fieldVariants({ variant, size }),
           'cursor-pointer appearance-none pr-10',
-          icon && 'pl-10',
+          icon && (size === 'lg' ? 'pl-12' : 'pl-10'),
+          // Same color as an Input placeholder while nothing is selected
+          placeholder !== undefined &&
+            variant !== 'onDark' &&
+            'has-[option[value=""]:checked]:text-muted-foreground',
         )}
       >
         {placeholder !== undefined && (
