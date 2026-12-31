@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useSearch } from '@tanstack/react-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { api } from '../../../lib/api'
@@ -28,7 +29,8 @@ export default function Marketplace() {
   const [vendors, setVendors] = useState<Vendor[]>([])
   const [categories, setCategories] = useState<ServiceCategory[]>([])
   const [loading, setLoading] = useState(true)
-  const [searchQuery, setSearchQuery] = useState('')
+  const { q } = useSearch({ from: '/marketplace' })
+  const [searchQuery, setSearchQuery] = useState(q ?? '')
   const [selectedCategory, setSelectedCategory] = useState('')
   const [showFilters, setShowFilters] = useState(false)
   const [page, setPage] = useState(1)

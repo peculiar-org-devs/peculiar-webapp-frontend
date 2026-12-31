@@ -99,6 +99,13 @@
   --color-surface-muted: #f6f6f6; /* "How It Works" page background */
   --color-field-on-violet: #5a3a73; /* form fields on violet backgrounds (waitlist form) */
 
+  /* Landing page (Figma 621:332; "colors/primary/400" is a Figma variable) */
+  --color-primary-400: #8150b9; /* main actions and accents */
+  --color-primary-50: #efe6f9; /* soft version of the action button */
+  --color-ink-muted: #746d6a; /* secondary text */
+  --color-showcase: #8e76c2; /* "Showcase your work" illustration background */
+  --color-quira: #942dc5; /* QUIRA wordmark */
+
   /* Pastel tints for illustration cards and decorations ("How It Works", waitlist ribbon) */
   --color-pastel-lavender: #e5d7f5;
   --color-pastel-sky: #add8e7;

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import AuthCard from '../components/AuthCard'
@@ -9,7 +9,8 @@ const API_BASE = 'https://peculiar-webapp-backend.onrender.com'
 
 export default function Signup() {
   const navigate = useNavigate()
-  const [isLogin, setIsLogin] = useState(false)
+  const { mode } = useSearch({ from: '/signup' })
+  const [isLogin, setIsLogin] = useState(mode === 'login')
   const [showVerification, setShowVerification] = useState(false)
   // Set after verifying the email, so the first sign-in goes to the role picker
   const [isNewAccount, setIsNewAccount] = useState(false)
