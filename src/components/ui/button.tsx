@@ -12,6 +12,8 @@ import { cn } from '@/lib/utils'
  *
  * variant:
  *  - primary   violet (Design Guide "Primary button")
+ *  - accent    lighter violet, for the landing page actions ("Find Vendor")
+ *  - soft      pale violet, for repeated actions in cards ("Hire")
  *  - secondary yellow with violet text
  *  - dark      black, e.g. "Join Waitlist" in the navbar
  *  - light     white, for violet/dark backgrounds (waitlist form)
@@ -36,6 +38,9 @@ export const buttonVariants = cva(
       variant: {
         primary:
           'bg-violet-normal text-surface hover:bg-violet-normal-hover active:bg-violet-normal-active',
+        accent:
+          'bg-primary-400 text-white hover:bg-violet-normal active:bg-violet-normal-active',
+        soft: 'bg-primary-50 text-primary-400 hover:bg-primary-400 hover:text-white active:bg-violet-normal',
         secondary:
           'bg-yellow-normal text-violet-normal hover:bg-yellow-normal-hover active:bg-yellow-normal-active',
         dark: 'bg-black text-white hover:bg-violet-dark active:bg-violet-darker',
@@ -56,6 +61,7 @@ export const buttonVariants = cva(
         sm: 'h-9 px-3 text-xs [&_svg]:size-3.5',
         md: 'h-11 px-4 text-sm [&_svg]:size-4',
         lg: 'h-12 px-6 text-base [&_svg]:size-5',
+        xl: 'h-13 px-7 text-lg [&_svg]:size-5',
         icon: 'size-10 [&_svg]:size-5',
         iconSm: 'size-8 [&_svg]:size-4',
       },

@@ -11,6 +11,7 @@ import * as TanStackQueryProvider from './integrations/tanstack-query/root-provi
 import SplashCarousel from './components/SplashCarousel'
 import Signup from './features/auth/pages/Signup'
 import ChooseRole from './features/onboarding/pages/ChooseRole'
+import Landing from './features/landing/pages/Landing'
 import Waitlist from './features/waitlist/pages/Waitlist'
 import HowItWorks from './features/waitlist/pages/HowItWorks'
 import VendorOnboarding from './features/vendors/pages/VendorOnboarding'
@@ -37,6 +38,7 @@ const rootRoute = createRootRoute({
       pathname.startsWith('/signup') ||
       pathname.startsWith('/signin') ||
       pathname.startsWith('/vendor/onboarding') ||
+      pathname.startsWith('/landing') ||
       pathname.startsWith('/waitlist') ||
       pathname.startsWith('/how-it-works') ||
       pathname.startsWith('/choose-role')
@@ -66,6 +68,9 @@ const indexRoute = createRoute({
 const loginRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/signup',
+  // /signup?mode=login opens the sign-in form
+  validateSearch: (search): { mode?: 'login' } =>
+    search.mode === 'login' ? { mode: 'login' } : {},
   beforeLoad: () => {
     if (storage.isAuthenticated()) {
       throw redirect({ to: '/' })
@@ -83,6 +88,14 @@ const chooseRoleRoute = createRoute({
     }
   },
   component: ChooseRole,
+})
+
+// Landing page — public route
+// TODO: move to `/` for logged-out visitors once we launch (today `/` sends them to the waitlist)
+const landingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/landing',
+  component: Landing,
 })
 
 // Waitlist Route — public route
@@ -139,6 +152,9 @@ const vendorVerificationRoute = createRoute({
 const marketplaceRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/marketplace',
+  // /marketplace?q=... opens with that search
+  validateSearch: (search): { q?: string } =>
+    search.q ? { q: String(search.q) } : {},
   component: Marketplace,
 })
 
@@ -232,6 +248,7 @@ const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
   chooseRoleRoute,
+  landingRoute,
   waitlistRoute,
   howItWorksRoute,
   vendorOnboardingRoute,
